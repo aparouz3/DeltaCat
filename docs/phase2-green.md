@@ -106,8 +106,17 @@ Plus two generated-symbol replacements: `BuildConfig` and `LocalizationUtils`.
 ## Status
 
 - **`:tgui` is green and produces an AAR.** This is build-verified, not claimed.
-- **Not** integrated into the app: the root `DeltaCat` project still cannot
-  configure on this machine because `google-services:4.5.0` JAR 502s on every
-  reachable mirror. `:tgui` has never been linked into the Delta Chat APK.
-- No APK exists, so no device run, no screenshots.
-- `org.webrtc` (396 classes) is still a rule #2 violation in the artifact.
+- **A full APK exists**: `build/outputs/apk/foss/debug/DeltaCat-foss-debug-2.64.0.apk`
+  (63 MB, 5 dex files), `assembleFossDebug` on this machine.
+- **Installed and launched on device** `R5CWB1NFNEV` (Android 16, arm64-v8a).
+  It starts and then crashes in `ApplicationContext.onCreate:156` with
+  `UnsatisfiedLinkError: libnative-utils.so not found` — the native core
+  (`deltachat_ffi` → `libdeltachat.a` → `ndk-build`) is not built yet, which is
+  the current blocker, not a `:tgui` problem.
+- **APK-level leakage check** (`tools/dex_class_check.py`, all = 0 classes):
+  GMS, Play Integrity, billing, Stripe, Firebase, MLKit, recaptcha, mp4parser,
+  aspectj, markwon, commonmark. `zxing` = 186 (Delta Chat's own),
+  `androidx.media3` = 2715, `org/webrtc` = 488 — the sets are disjoint from the
+  forbidden list as verified per-package.
+- `org.webrtc` (396 classes in the AAR / 488 in the APK) remains in the artifact
+  as a known A1-extended trade-off (deleting it = 2,379 errors, see above).
