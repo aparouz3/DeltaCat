@@ -163,7 +163,7 @@ fastlane/                 Store metadata (fork branding)
 - The core submodule checked out
 
 ```bash
-git clone --recursive https://github.com/aparouz3/deltachat-android
+git clone --recursive https://github.com/aparouz3/DeltaCat
 # or, in an existing checkout:
 git submodule update --init --recursive
 ```

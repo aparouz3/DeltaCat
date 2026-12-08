@@ -13,7 +13,7 @@ before changing the UI bridge.
 ## Reporting bugs
 
 Open an issue in this fork:
-<https://github.com/aparouz3/deltachat-android/issues>
+<https://github.com/aparouz3/DeltaCat/issues>
 
 Include:
 

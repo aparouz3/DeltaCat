@@ -3,7 +3,7 @@
 > **DeltaCat fork notes**
 >
 > - Clone the fork, not upstream:
->   `git clone --recursive https://github.com/aparouz3/deltachat-android`.
+>   `git clone --recursive https://github.com/aparouz3/DeltaCat`.
 > - Use the `foss` flavor: `./gradlew assembleFossDebug`. The `gplay` flavor
 >   (Google Services) is not part of this fork.
 > - On the current Windows development machine, the Rust core and NDK are

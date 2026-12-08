@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: DeltaCat issues
-    url: https://github.com/aparouz3/deltachat-android/issues
+    url: https://github.com/aparouz3/DeltaCat/issues
     about: Report bugs and build problems for this fork here.
   - name: Delta Chat upstream
     url: https://github.com/deltachat/deltachat-android
