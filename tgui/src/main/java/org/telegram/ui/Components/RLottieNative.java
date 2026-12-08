@@ -201,6 +201,10 @@ public final class RLottieNative {
     }
 
     private static long create(String src, String json, int[] params, int[] colorReplacement, int fitzModifier, @Nullable Map<String, Integer> layerColors) {
+        // TGDELTA: no libtmessages in this APK (rule #2) — native methods would throw
+        if (!org.telegram.messenger.NativeLoader.loaded()) {
+            return 0;
+        }
         Trace.beginSection("RLottieNative#create");
         try {
             String[] layerNames = layerColors == null ? null : layerColors.keySet().toArray(new String[0]);
@@ -216,6 +220,10 @@ public final class RLottieNative {
      * Prefer {@link #createFromRawJson} for new code.
      */
     private static long createWithJson(String json, int[] params, int[] colorReplacement, String[] layerNames, int[] layerColors) {
+        // TGDELTA: no libtmessages in this APK (rule #2) — native methods would throw
+        if (!org.telegram.messenger.NativeLoader.loaded()) {
+            return 0;
+        }
         Trace.beginSection("RLottieNative#createWithJson");
         try {
             return nCreateWithJson(json, params, colorReplacement, layerNames, layerColors);
@@ -229,6 +237,10 @@ public final class RLottieNative {
      * Prefer the instance method {@link #getFrame(int, Bitmap, boolean)} for new code.
      */
     private static int getFrame(long ptr, int frame, Bitmap bitmap, boolean clear) {
+        // TGDELTA: no libtmessages in this APK (rule #2) — native methods would throw
+        if (!org.telegram.messenger.NativeLoader.loaded()) {
+            return -1;
+        }
         Trace.beginSection("RLottieNative#getFrame");
         try {
             return nGetFrame(ptr, frame, bitmap, clear);
@@ -250,6 +262,10 @@ public final class RLottieNative {
      * Prefer {@link #recycle()} for new code.
      */
     private static void destroy(long ptr) {
+        // TGDELTA: no libtmessages in this APK (rule #2) — native methods would throw
+        if (!org.telegram.messenger.NativeLoader.loaded()) {
+            return;
+        }
         Trace.beginSection("RLottieNative#destroy");
         try {
             nDestroy(ptr);

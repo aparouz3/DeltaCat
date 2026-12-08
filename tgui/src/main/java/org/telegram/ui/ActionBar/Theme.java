@@ -8806,7 +8806,10 @@ public class Theme {
         d.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
         d.draw(new Canvas(bitmap));
         d.setColorFilter(wasColorFilter);
-        Utilities.blurBitmap(bitmap, 3);
+        try { // TGDELTA: blur native is absent (rule #2) — keep the unblurred bitmap
+            Utilities.blurBitmap(bitmap, 3);
+        } catch (Throwable ignore) {
+        }
         return blurredBitmap = bitmap;
     }
 

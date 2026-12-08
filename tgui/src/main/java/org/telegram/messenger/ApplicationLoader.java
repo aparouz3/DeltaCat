@@ -193,7 +193,8 @@ public class ApplicationLoader extends Application {
             return;
         }
         applicationInited = true;
-        NativeLoader.initNativeLibs(ApplicationLoader.applicationContext);
+        // TGDELTA: no libtmessages in this APK (rule #2) — skip native init entirely
+        // NativeLoader.initNativeLibs(ApplicationLoader.applicationContext);
 
         try {
             LocaleController.getInstance(); //TODO improve
@@ -261,23 +262,142 @@ public class ApplicationLoader extends Application {
             }
         }
 
-        ApplicationLoader app = (ApplicationLoader) ApplicationLoader.applicationContext;
-        app.initPushServices();
+        // TGDELTA: our Application is ApplicationContext, not ApplicationLoader — no cast.
+        // Push bootstrap is guarded so it can never reach a Google/Firebase class (rule #2).
+        try {
+            applicationLoaderInstance.initPushServices();
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("app initied");
         }
 
         MediaController.getInstance();
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
-            ContactsController.getInstance(a).checkAppAccount();
+            try {
+                // TGDELTA: contacts access may be denied in this build
+                ContactsController.getInstance(a).checkAppAccount();
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
             DownloadController.getInstance(a);
         }
-        BillingController.getInstance().startConnection();
+        try {
+            // TGDELTA: billing classes are compileOnly and must never load (rule #2)
+            BillingController.getInstance().startConnection();
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
     }
 
     public ApplicationLoader() {
         super();
     }
+
+    // TGDELTA: DeltaCat bootstrap. Our Application class is
+    // org.thoughtcrime.securesms.ApplicationContext, so onCreate() below never runs.
+    // This sets the statics the rest of :tgui assumes are already set, and swaps the
+    // Google/Firebase providers for GMS-free stubs (rule #2: no Google code may ship
+    // in this APK).
+    public static void tgdeltaBootstrap(Application app) {
+        applicationContext = app;
+        applicationHandler = new Handler(android.os.Looper.getMainLooper());
+        applicationLoaderInstance = new ApplicationLoader() {
+            @Override
+            protected String onGetApplicationId() {
+                return app.getPackageName();
+            }
+
+            @Override
+            protected PushListenerController.IPushListenerServiceProvider onCreatePushProvider() {
+                return tgdeltaPushProvider;
+            }
+
+            @Override
+            protected ILocationServiceProvider onCreateLocationServiceProvider() {
+                return tgdeltaLocationProvider;
+            }
+        };
+    }
+
+    private static final PushListenerController.IPushListenerServiceProvider tgdeltaPushProvider = new PushListenerController.IPushListenerServiceProvider() {
+        @Override
+        public boolean hasServices() {
+            return false;
+        }
+
+        @Override
+        public String getLogTitle() {
+            return "none";
+        }
+
+        @Override
+        public void onRequestPushToken() {
+        }
+
+        @Override
+        public int getPushType() {
+            return PushListenerController.PUSH_TYPE_FIREBASE;
+        }
+    };
+
+    private static final ILocationServiceProvider tgdeltaLocationProvider = new ILocationServiceProvider() {
+        @Override
+        public void init(Context context) {
+        }
+
+        @Override
+        public ILocationRequest onCreateLocationRequest() {
+            return new ILocationRequest() {
+                @Override
+                public void setPriority(int priority) {
+                }
+
+                @Override
+                public void setInterval(long interval) {
+                }
+
+                @Override
+                public void setFastestInterval(long interval) {
+                }
+            };
+        }
+
+        @Override
+        public IMapApiClient onCreateLocationServicesAPI(Context context, IAPIConnectionCallbacks connectionCallbacks, IAPIOnConnectionFailedListener failedListener) {
+            return new IMapApiClient() {
+                @Override
+                public void connect() {
+                }
+
+                @Override
+                public void disconnect() {
+                }
+            };
+        }
+
+        @Override
+        public boolean checkServices() {
+            return false;
+        }
+
+        @Override
+        public void getLastLocation(androidx.core.util.Consumer<android.location.Location> callback) {
+        }
+
+        @Override
+        public void requestLocationUpdates(ILocationRequest request, ILocationListener locationListener) {
+        }
+
+        @Override
+        public void removeLocationUpdates(ILocationListener locationListener) {
+        }
+
+        @Override
+        public void checkLocationSettings(ILocationRequest request, androidx.core.util.Consumer<Integer> callback) {
+        }
+    };
 
     @Override
     public void onCreate() {
@@ -323,12 +443,16 @@ public class ApplicationLoader extends Application {
             applicationContext = getApplicationContext();
         }
 
-        NativeLoader.initNativeLibs(ApplicationLoader.applicationContext);
+        // TGDELTA: no libtmessages in this APK (rule #2) — skip native init entirely
+        // NativeLoader.initNativeLibs(ApplicationLoader.applicationContext);
 
-        try {
-            ConnectionsManager.native_setJava(false);
-        } catch (UnsatisfiedLinkError error) {
-            throw new RuntimeException("can't load native libraries " +  Build.CPU_ABI + " lookup folder " + NativeLoader.getAbiFolder());
+        // TGDELTA: native_setJava needs libtmessages (rule #2)
+        if (org.telegram.messenger.NativeLoader.loaded()) {
+            try {
+                ConnectionsManager.native_setJava(false);
+            } catch (UnsatisfiedLinkError error) {
+                throw new RuntimeException("can't load native libraries " +  Build.CPU_ABI + " lookup folder " + NativeLoader.getAbiFolder());
+            }
         }
         new ForegroundDetector(this) {
             @Override

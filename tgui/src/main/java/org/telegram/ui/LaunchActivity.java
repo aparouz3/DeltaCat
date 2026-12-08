@@ -732,9 +732,19 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
         AndroidUtilities.enableEdgeToEdge(this);
 
-        BackupAgent.requestBackup();
+        try {
+            // TGDELTA: backup setup may touch absent natives (rule #2)
+            BackupAgent.requestBackup();
+        } catch (Throwable t) {
+            t.printStackTrace();
+        }
 
-        RestrictedLanguagesSelectActivity.checkRestrictedLanguages(false);
+        try {
+            // TGDELTA: translate setup may touch absent natives or disabled storage (rule #2)
+            RestrictedLanguagesSelectActivity.checkRestrictedLanguages(false);
+        } catch (Throwable t) {
+            t.printStackTrace();
+        }
         if (Build.VERSION.SDK_INT >= 34) {
             if (onBackAnimationCallback == null) {
                 onBackAnimationCallback =  new OnBackAnimationCallback() {

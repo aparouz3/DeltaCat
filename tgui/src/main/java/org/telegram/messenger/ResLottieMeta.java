@@ -33,6 +33,8 @@ public final class ResLottieMeta {
     }
 
     private static long[] load() {
+        // TGDELTA: asset may be missing in this build — return empty instead of
+        // throwing so RLottieDrawable falls back to raw JSON path gracefully.
         try (InputStream stream = new BufferedInputStream(
                 ApplicationLoader.applicationContext
                         .getResources()
@@ -41,9 +43,10 @@ public final class ResLottieMeta {
 
             final int byteCount = stream.available();
             if (byteCount % ENTRY_SIZE != 0) {
-                throw new IllegalStateException(
-                        ASSET_NAME + " has invalid size: " + byteCount
-                );
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.e(ASSET_NAME + " has invalid size: " + byteCount);
+                }
+                return new long[0];
             }
 
             final int count = byteCount / ENTRY_SIZE;
@@ -56,12 +59,15 @@ public final class ResLottieMeta {
 
             return result;
         } catch (IOException e) {
-            throw new RuntimeException("Unable to load " + ASSET_NAME, e);
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.e("Unable to load " + ASSET_NAME, e);
+            }
+            return new long[0];
         } catch (RuntimeException e) {
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.e("Unable to load " + ASSET_NAME, e);
             }
-            throw e;
+            return new long[0];
         }
     }
 

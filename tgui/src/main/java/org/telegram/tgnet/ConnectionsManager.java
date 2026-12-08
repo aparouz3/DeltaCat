@@ -209,7 +209,8 @@ public class ConnectionsManager extends BaseController {
 
     public ConnectionsManager(int instance) {
         super(instance);
-        connectionState = native_getConnectionState(currentAccount);
+        // TGDELTA: no libtmessages in this APK (rule #2) — keep the default state (0 = none)
+        connectionState = org.telegram.messenger.NativeLoader.loaded() ? native_getConnectionState(currentAccount) : 0;
         String deviceModel;
         String systemLangCode;
         String langCode;
@@ -297,10 +298,17 @@ public class ConnectionsManager extends BaseController {
     }
 
     public long getCurrentTimeMillis() {
+        // TGDELTA: no libtmessages (rule #2) — fall back to the wall clock
+        if (!org.telegram.messenger.NativeLoader.loaded()) {
+            return System.currentTimeMillis();
+        }
         return native_getCurrentTimeMillis(currentAccount);
     }
 
     public int getCurrentTime() {
+        if (!org.telegram.messenger.NativeLoader.loaded()) {
+            return (int) (System.currentTimeMillis() / 1000);
+        }
         return native_getCurrentTime(currentAccount);
     }
 
@@ -492,7 +500,7 @@ public class ConnectionsManager extends BaseController {
                 }
             }
             native_sendRequest(currentAccount, buffer.address, flags, datacenterId, connectionType, immediate, requestToken, downloadSize);
-        } catch (Exception e) {
+        } catch (Throwable e) { // TGDELTA: the native send path must not kill the caller (rule #2)
             FileLog.e(e);
         }
     }
@@ -636,6 +644,9 @@ public class ConnectionsManager extends BaseController {
     }
 
     public void checkConnection() {
+        if (!org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no libtmessages (rule #2)
+            return;
+        }
         byte selectedStrategy = getIpStrategy();
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("selected ip strategy " + selectedStrategy);
@@ -651,7 +662,8 @@ public class ConnectionsManager extends BaseController {
     public void init(int version, int layer, int apiId, String deviceModel, String systemVersion, String appVersion, String langCode, String systemLangCode, String configPath, String logPath, String regId, String cFingerprint, int timezoneOffset, long userId, boolean userPremium, boolean enablePushConnection) {
         final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
         final ProxySettings proxySettings = ProxySettings.fromSharedPreferences(preferences);
-        if (preferences.getBoolean("proxy_enabled", false) && proxySettings.isValid()) {
+        // TGDELTA: native proxy setup needs libtmessages (rule #2)
+        if (preferences.getBoolean("proxy_enabled", false) && proxySettings.isValid() && org.telegram.messenger.NativeLoader.loaded()) {
             if (proxySettings.getType() == ProxySettings.Type.WEB) {
                 int localPort = WebProxyTransport.start(proxySettings.getAddress(), proxySettings.getSecret());
                 native_setProxySettings(currentAccount, "127.0.0.1", localPort != 0 ? localPort : 9, "", "",
@@ -691,14 +703,19 @@ public class ConnectionsManager extends BaseController {
             packageId = "";
         }
 
-        native_init(currentAccount, version, layer, apiId, deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, logPath, regId, cFingerprint, installer, packageId, timezoneOffset, userId, userPremium, enablePushConnection, ApplicationLoader.isNetworkOnline(), ApplicationLoader.getCurrentNetworkType(), SharedConfig.measureDevicePerformanceClass());
-        checkConnection();
+        // TGDELTA: no libtmessages in this APK — skip the native init entirely (rule #2)
+        if (org.telegram.messenger.NativeLoader.loaded()) {
+            native_init(currentAccount, version, layer, apiId, deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, logPath, regId, cFingerprint, installer, packageId, timezoneOffset, userId, userPremium, enablePushConnection, ApplicationLoader.isNetworkOnline(), ApplicationLoader.getCurrentNetworkType(), SharedConfig.measureDevicePerformanceClass());
+            checkConnection();
+        }
     }
 
     public static void setLangCode(String langCode) {
         langCode = langCode.replace('_', '-').toLowerCase();
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-            native_setLangCode(a, langCode);
+            if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no libtmessages (rule #2)
+                native_setLangCode(a, langCode);
+            }
         }
     }
 
@@ -715,7 +732,9 @@ public class ConnectionsManager extends BaseController {
             pushString = SharedConfig.pushStringStatus = "__" + tag + "_GENERATING_SINCE_" + getInstance(0).getCurrentTime() + "__";
         }
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-            native_setRegId(a, pushString);
+            if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no libtmessages (rule #2)
+                native_setRegId(a, pushString);
+            }
         }
     }
 
@@ -733,15 +752,20 @@ public class ConnectionsManager extends BaseController {
     }
 
     public boolean isTestBackend() {
-        return native_isTestBackend(currentAccount) != 0;
+        // TGDELTA: no libtmessages (rule #2)
+        return org.telegram.messenger.NativeLoader.loaded() && native_isTestBackend(currentAccount) != 0;
     }
 
     public void resumeNetworkMaybe() {
-        native_resumeNetwork(currentAccount, true);
+        if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no libtmessages (rule #2)
+            native_resumeNetwork(currentAccount, true);
+        }
     }
 
     public void updateDcSettings() {
-        native_updateDcSettings(currentAccount);
+        if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no libtmessages (rule #2)
+            native_updateDcSettings(currentAccount);
+        }
     }
 
     public void setDefaultDatacenterId(int dcId) {
@@ -790,7 +814,9 @@ public class ConnectionsManager extends BaseController {
             if (lastPauseTime == 0) {
                 lastPauseTime = System.currentTimeMillis();
             }
-            native_pauseNetwork(currentAccount);
+            if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no libtmessages (rule #2)
+                native_pauseNetwork(currentAccount);
+            }
         } else {
             if (appPaused) {
                 return;
@@ -802,7 +828,9 @@ public class ConnectionsManager extends BaseController {
                 getContactsController().checkContacts();
             }
             lastPauseTime = 0;
-            native_resumeNetwork(currentAccount, false);
+            if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no libtmessages (rule #2)
+                native_resumeNetwork(currentAccount, false);
+            }
         }
     }
 

@@ -155,6 +155,17 @@ public class ApplicationContext extends Application {
 
     System.loadLibrary("native-utils");
 
+    // TGDELTA: the Telegram UI (:tgui) is this app's real UI. Our Application class is
+    // ApplicationContext, so ApplicationLoader.onCreate() never runs — bootstrap the
+    // statics that org.telegram.* code assumes are set (AndroidUtilities.runOnUIThread
+    // silently no-ops without applicationHandler), using GMS-free providers so no
+    // Google code is needed anywhere (rule #2).
+    try {
+      org.telegram.messenger.ApplicationLoader.tgdeltaBootstrap(this);
+    } catch (Throwable t) {
+      Log.e(TAG, "TGDELTA: ApplicationLoader bootstrap failed", t);
+    }
+
     // Initialize DcAccounts in background to avoid ANR during SQL migrations
     Util.runOnBackground(
         () -> {

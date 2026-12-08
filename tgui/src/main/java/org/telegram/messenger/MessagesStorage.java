@@ -307,6 +307,17 @@ public class MessagesStorage extends BaseController {
                 }
             }
         }
+        // TGDELTA: libtmessages (which carries the SQLite JNI) is deliberately absent from
+        // this APK (rule #2). Without this guard SQLiteDatabase's native open throws
+        // UnsatisfiedLinkError, killing the storage queue thread before openSync.countDown()
+        // and hanging every ensureOpened() caller forever. Bail out cleanly instead.
+        if (!NativeLoader.loaded()) {
+            try {
+                openSync.countDown();
+            } catch (Throwable ignore) {
+            }
+            return;
+        }
         File filesDir = ApplicationLoader.getFilesDirFixed();
         if (currentAccount != 0) {
             filesDir = new File(filesDir, "account" + currentAccount + "/");

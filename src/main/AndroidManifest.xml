@@ -151,9 +151,16 @@
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
             android:exported="true" />
 
-        <activity-alias
-            android:name=".RoutingActivity"
-            android:targetActivity=".ConversationListActivity"
+        <!-- TGDELTA: Telegram (:tgui) is now the real UI of the app. LaunchActivity is
+             registered as the launcher; the old Delta Chat launcher filter was moved off
+             .RoutingActivity so there is exactly one launcher icon. -->
+        <activity
+            android:name="org.telegram.ui.LaunchActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:hardwareAccelerated="true"
+            android:theme="@style/Theme.TMessages"
             android:exported="true">
 
             <intent-filter>
@@ -161,6 +168,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <activity-alias
+            android:name=".RoutingActivity"
+            android:targetActivity=".ConversationListActivity"
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

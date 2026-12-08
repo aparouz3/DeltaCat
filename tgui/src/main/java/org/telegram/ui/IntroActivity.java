@@ -256,6 +256,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                     eglThread = new EGLThread(surface);
                     eglThread.setSurfaceTextureSize(width, height);
                     eglThread.postRunnable(()->{
+                        if (!org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no Intro natives (rule #2)
+                            return;
+                        }
                         float time = (System.currentTimeMillis() - currentDate) / 1000.0f;
                         Intro.setPage(currentViewPagerPage);
                         Intro.setDate(time);
@@ -307,7 +310,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                     return;
                 }
                 float offset = (position * width + positionOffsetPixels - currentViewPagerPage * width) / width;
-                Intro.setScrollOffset(offset);
+                if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no Intro natives (rule #2)
+                    Intro.setScrollOffset(offset);
+                }
             }
 
             @Override
@@ -804,22 +809,28 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
             updateTelegramTextures();
             updatePowerfulTextures();
-            Intro.setPrivateTextures(textures[19], textures[20]);
-            Intro.setFreeTextures(textures[14], textures[13]);
-            Intro.setFastTextures(textures[2], textures[3], textures[1], textures[0]);
-            Intro.setIcTextures(textures[4], textures[5], textures[6], textures[7], textures[8], textures[9], textures[10], textures[11], textures[12]);
-            Intro.onSurfaceCreated();
+            if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no Intro natives (rule #2)
+                Intro.setPrivateTextures(textures[19], textures[20]);
+                Intro.setFreeTextures(textures[14], textures[13]);
+                Intro.setFastTextures(textures[2], textures[3], textures[1], textures[0]);
+                Intro.setIcTextures(textures[4], textures[5], textures[6], textures[7], textures[8], textures[9], textures[10], textures[11], textures[12]);
+                Intro.onSurfaceCreated();
+            }
             currentDate = System.currentTimeMillis() - 1000;
 
             return true;
         }
 
         public void updateTelegramTextures() {
-            Intro.setTelegramTextures(textures[22], textures[21], textures[23]);
+            if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no Intro natives (rule #2)
+                Intro.setTelegramTextures(textures[22], textures[21], textures[23]);
+            }
         }
 
         public void updatePowerfulTextures() {
-            Intro.setPowerfulTextures(textures[17], textures[18], textures[16], textures[15]);
+            if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA
+                Intro.setPowerfulTextures(textures[17], textures[18], textures[16], textures[15]);
+            }
         }
 
         public void finish() {
@@ -842,6 +853,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             @Override
             public void run() {
                 if (!initied) {
+                    return;
+                }
+                if (!org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no Intro natives (rule #2)
                     return;
                 }
 
@@ -943,7 +957,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         }
 
         public void setSurfaceTextureSize(int width, int height) {
-            Intro.onSurfaceChanged(width, height, Math.min(width / 150.0f, height / 150.0f), 0);
+            if (org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no Intro natives (rule #2)
+                Intro.onSurfaceChanged(width, height, Math.min(width / 150.0f, height / 150.0f), 0);
+            }
         }
 
         @Override
@@ -972,6 +988,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         if (fromTheme) {
             if (eglThread != null) {
                 eglThread.postRunnable(()->{
+                    if (!org.telegram.messenger.NativeLoader.loaded()) { // TGDELTA: no Intro natives (rule #2)
+                        return;
+                    }
                     eglThread.loadTexture(R.drawable.intro_powerful_mask, 17, Theme.getColor(Theme.key_windowBackgroundWhite), true);
                     eglThread.updatePowerfulTextures();
 
@@ -988,7 +1007,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 TextView messageTextView = ch.findViewWithTag(pagerMessageTag);
                 messageTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
             }
-        } else Intro.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+        } else if (org.telegram.messenger.NativeLoader.loaded()) Intro.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite)); // TGDELTA: no Intro natives (rule #2)
     }
 
     @Override

@@ -138,7 +138,16 @@ public class DispatchQueue extends Thread {
         if (threadPriority != THREAD_PRIORITY_DEFAULT) {
             Process.setThreadPriority(threadPriority);
         }
-        Looper.loop();
+        // TGDELTA: this build ships without libtmessages, so some tasks throw
+        // UnsatisfiedLinkError. One bad task must not kill the whole queue thread.
+        while (true) {
+            try {
+                Looper.loop();
+                break;
+            } catch (Throwable t) {
+                t.printStackTrace();
+            }
+        }
     }
 
     public boolean isReady() {
