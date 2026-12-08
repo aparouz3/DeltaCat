@@ -1,19 +1,15 @@
-Delta Chat is a reliable decentralized instant messenger that is easy and fun to use for friends, family, groups and organizations. Delta Chat is developed by a dedicated FOSS contributor community that jointly releases refinements and new features several times a year, across many stores and platforms world-wide.
+DeltaCat is a Telegram-style Android messenger built on the Delta Chat network. It keeps Delta Chat's email-based, end-to-end-encrypted transport and replaces its interface with a Telegram look and feel — no Telegram account, phone number or Telegram servers required.
 
 Features at a glance:
 
-• Private. Instant on-boarding without a phone number or other private data.
+• Telegram-style UI. Chat list, chat view, drawer, themes and settings that feel like Telegram.
 
-• Friends & Family: Only chat with people you know. Unknown users cannot message or follow you without mutual consent.
+• Delta Chat underneath. Accounts use email or chatmail addresses; messages travel over standard mail servers.
 
-• Flexible. Supports multiple chat profiles and is easy to setup on multiple devices.
+• Private by design. End-to-end encryption, no phone number for onboarding, no analytics and no ad SDKs.
 
-• Extensible. Add tools like shopping lists, calendars or gaming apps to any chat.
+• No Google services. The app does not ship Google Play Services, Firebase push or billing libraries.
 
-• Reliable. Works under bad and adversarial network conditions.
+• Open source. Built from Delta Chat Android and the Telegram Android UI; both are free software.
 
-• Secure. Audited End-to-End encryption safe against network and server attacks.
-
-• Sovereign. Can be run with your own e-mail address or server.
-
-• FOSS. Fully Open Source/Free Software, built on Internet Standards.
+DeltaCat is an independent fork and is not affiliated with Telegram or the Delta Chat project.

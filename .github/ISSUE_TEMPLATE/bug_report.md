@@ -1,34 +1,35 @@
 ---
 name: Bug report
-about: Report something that isn't working.
+about: Report something that isn't working in DeltaCat.
 title: ''
 assignees: ''
 labels: bug
 ---
 
 <!--
-This is a bug report tracker. New features are discussed in the forum: https://support.delta.chat
+DeltaCat is a Telegram-style UI on top of the Delta Chat core.
 
-Please fill out as much of this form as you can (leaving out stuff that is not applicable is ok).
+Please fill out as much of this form as you can (leaving out what is not
+applicable is ok). Before posting, remove private data (email addresses,
+message contents, keys) from logs.
 -->
 
+- DeltaCat version / commit:
 - Android version:
 - Device:
-- Delta Chat version:
+- Telegram UI or Delta Chat backend issue:
 - Expected behavior:
 - Actual behavior:
-- Steps to reproduce the problem:
+- Steps to reproduce:
 - Screenshots:
-- Logs:
+
+## Logs
+
+```
+adb logcat -d -v time | findstr /i "TGDELTA DeltaChat AndroidRuntime"
+```
 
 <!--
-Debug logs can be copied from within the Delta Chat app with
-Settings menu -> Advanced -> View log
-
-Alternatively from the Android system log:
-`adb logcat -v time -s DeltaChat`
-
-Logs may contain private data 
-which shall be removed or anonymised prior to posting.
+Paste relevant log lines here. Startup crashes usually appear as
+AndroidRuntime FATAL EXCEPTION with an org.telegram.* stack trace.
 -->
-

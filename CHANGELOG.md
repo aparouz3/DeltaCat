@@ -1,4 +1,23 @@
-# Delta Chat Android Changelog
+# Changelog
+
+DeltaCat tracks upstream Delta Chat releases. Fork-specific work is listed
+first; upstream entries are kept below for reference.
+
+## DeltaCat fork — unreleased
+
+* Vendor the Telegram Android UI as the `:tgui` module and make
+  `org.telegram.ui.LaunchActivity` the app launcher
+* Bootstrap the Telegram singletons from Delta Chat's `ApplicationContext`
+  with GMS-free push/location/maps stubs
+* Guard absent Telegram native, push, billing and location paths with
+  `TGDELTA:` edits (no `libtmessages` in the APK)
+* Build the Delta Chat Rust core for `arm64-v8a` on native Windows
+* Verify the APK: 0 forbidden classes (GMS, Firebase, Play, billing, Stripe,
+  MLKit, mp4parser, aspectj), no `libtmessages`
+* Rebrand the fork as DeltaCat with the Telegram launcher icon
+* First device launch reached; startup stabilization in progress
+
+## Upstream Delta Chat
 
 ## Unreleased
 

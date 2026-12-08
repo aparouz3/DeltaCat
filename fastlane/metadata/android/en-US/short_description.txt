@@ -1,1 +1,1 @@
-Decentralized private messenger with chat-shared tools and games.
+Telegram-style messenger on the Delta Chat network.

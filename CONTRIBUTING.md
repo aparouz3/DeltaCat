@@ -1,150 +1,115 @@
-# Contributing Guidelines
+# Contributing to DeltaCat
 
-Thank you for looking for ways to help on Delta Chat Android!
+DeltaCat is a fork of [Delta Chat Android](https://github.com/deltachat/deltachat-android)
+with the Telegram Android UI vendored as the `:tgui` module. Contributions are
+welcome as long as they respect the fork's two non-negotiables:
 
-This document tries to outline some conventions that may not be obvious
-and aims to give a good starting point to new contributors.
+1. **The app must look and behave like Telegram.**
+2. **No Telegram network code or forbidden SDKs may ship in the APK.**
 
+Read [`README.md`](./README.md) and [`docs/architecture.md`](./docs/architecture.md)
+before changing the UI bridge.
 
-## Reporting Bugs
+## Reporting bugs
 
-If you found a bug, [report it on Github](https://github.com/deltachat/deltachat-android/issues).
+Open an issue in this fork:
+<https://github.com/aparouz3/deltachat-android/issues>
 
-Project maintainers may transfer bugs that are not UI specific
-(eg. network, database or encryption related)
-to [Delta Chat Core](https://github.com/deltachat/deltachat-core-rust/issues).
-If you assume beforehand, that the bug you've found belongs to Core,
-you can report there directly.
+Include:
 
-Please search both open and closed issues to make sure your bug report is not a duplicate.
+- Android version and device model
+- DeltaCat version / commit
+- Steps to reproduce
+- `adb logcat` output, especially lines containing `TGDELTA`, `DeltaChat` or
+  the crash stack trace
+- A screenshot if the problem is visual
 
-For community interactions around Delta Chat
-please read our [Community Standards](https://delta.chat/community-standards).
+Remove personal data (addresses, message contents, keys) from logs before
+posting.
 
+Delta Chat core bugs (transport, encryption, database) may still be relevant
+upstream, but report them here first so the fork's bridge can be ruled out.
 
-## Proposing Features
+## Contributing code
 
-If you have a feature request,
-create a new topic on the [Forum](https://support.delta.chat/c/features/6).
+1. Fork the repository and create a branch named `<username>/<feature>` or use
+   the existing phase branch when the change belongs to it.
+2. Keep the change focused. Do not mix repo branding, build tooling and UI
+   bridge work in one commit unless they are inseparable.
+3. Run the build and, when the change affects runtime behavior, install and run
+   it on a device before opening a PR.
+4. Open a pull request against `feat/phase2-vendor-tgui` (or `main` once the
+   phase branch is merged).
 
+## Rules for the vendored Telegram tree
 
-## Rough UX Philosophy
+`tgui/` is third-party code. Treat it as a donor tree, not as ours:
 
-Some rough ideas, that may be helpful when thinking about how to enhance things:
+- **Mark every edit.** Add a `TGDELTA:` comment with the reason. Unmarked edits
+  make upstream refreshes unsafe.
+- **Prefer guards over deletions.** If a Telegram subsystem is intentionally
+  absent (native libs, GMS, billing, push), catch the failure at the boundary
+  and degrade gracefully.
+- **Do not add forbidden dependencies.** See the list below. If a Telegram
+  class needs one to compile, use `compileOnly`; it must not appear in the dex.
+- **Do not restore Telegram network code.** No `libtmessages`, MTProto, TDLib,
+  Telegram account login or GMS push.
+- **Keep license headers.** Do not strip copyright or license blocks from
+  vendored files.
 
-- Work hard to avoid options and up-front choices.
-  Thinking about concrete user stories may help on that.
-- Avoid to speak about keys and other hard to understand things in the primary UI.
-- The app shall work offline as well as with bad network.
-- Users do not read (much).
-- Consistency matters.
-- Offer only things that are highly useful to many people in primary UI.
-  If really needed, bury other things eg. in some menus.
-- The app should be for the many, not for the few.
+Document non-guard donor edits in [`docs/phase2-green.md`](./docs/phase2-green.md)
+so they can be re-applied after an upstream sync.
 
+## Forbidden in the APK
 
-## Contributing Code
+The following must have **zero classes** in a built APK:
 
-The [BUILDING.md](./BUILDING.md) file explains in detail how to set up the build environment.
-Please follow all steps precisely.
-If you run into troubles,
-ask on one of the [communication channels](https://delta.chat/contribute) for help.
+- `com.google.android.gms`
+- `com.google.firebase` / GCM / `com.google.android.c2dm`
+- `com.google.android.play` (Play Integrity, app update, review)
+- `com.android.billingclient`
+- `com.google.mlkit`
+- `com.stripe`
+- `com.googlecode.mp4parser`
+- `org.aspectj`
+- `com.google.android.recaptcha`
+- ad SDKs (`com.google.android.gms.ads`, `com.facebook.ads`, AppLovin, Unity
+  Ads, ironSource, …)
 
-To contribute code,
-[open a Pull Request](https://github.com/deltachat/deltachat-android/pulls).
+And the APK must not contain `libtmessages*.so`.
 
-If you have write access to the repository,
-push a branch named `<username>/<feature>`
-so it is clear who is responsible for the branch,
-and open a PR proposing to merge the change.
-Otherwise fork the repository and create a branch in your fork.
+Verify before opening a PR:
 
-Please add a meaningful description to your PR
-so that reviewers get an idea about what the modifications are supposed to do.
+```bash
+python tools/dex_class_check.py build/outputs/apk/foss/debug/*.apk
+```
 
-A meaningful PR title is helpful for [updating `CHANGELOG.md` on releases](./RELEASE.md)
-(CHANGELOG.md is updated manually
-to only add things that are at least roughly understandable by the end user)
+## Build and test
 
-If the changes affect the user interface,
-screenshots are very helpful,
-esp. before/after screenshots.
+- [`BUILDING.md`](./BUILDING.md) — standard build
+- [`docs/phase2-native-windows.md`](./docs/phase2-native-windows.md) — native
+  Windows toolchain used on the current development machine
 
+Formatting is enforced by Spotless:
 
-### Coding Conventions
+```bash
+./gradlew spotlessApply
+```
 
-Project language is Java.
+## Commit style
 
-Code formatting is enforced via [Spotless](https://github.com/diffplug/spotless) Gradle plugin.
-Auto-format all files by running `./gradlew spotlessApply` before opening a PR.
-CI will fail if files are not formatted correctly so make sure to run the formatter before pushing.
+Use short imperative subjects with a scope, for example:
 
-If you do a PR fixing a bug or adding a feature, do not refactor or rename things in the same PR
-to make the diff small and the PR easy to review.
+```
+tgui: guard Lottie calls when libtmessages is absent
+app: bootstrap Telegram singletons before LaunchActivity
+docs: rewrite README for the DeltaCat fork
+```
 
-By using [Delta Chat Core](https://github.com/deltachat/deltachat-core-rust)
-there is already a strong separation between "UI" and "Model".
-Further separations and abstraction layers are often not helpful
-and only add more complexity.
+State what was **verified** in the commit body (build, device, audit) and what
+was not. Do not claim runtime behavior that has not been exercised.
 
-Try to avoid premature optimisation
-and complexity because it "may be needed in some future".
-Usually, it is not.
+## Code of conduct
 
-Readable code is better than having some Java paradigms fulfilled.
-Classic Java has a strong drive to add lots of classes, factories, one-liner-functions.
-Try to not follow these patterns and keep things really on point and simple.
-If this gets in conflict with embracing existing style, however,
-consistency with existing code is more important.
-
-The "Delta Chat Core" is a high-level interface to what the UI actually needs,
-data should be served in a form that the UI do not need much additional work.
-If this is not the case, consider a feature proposal to "Delta Chat Core".
-
-
-### Merging Conventions
-
-PR are merged usually to the branch `main` from which [releases](./RELEASE.md) are done.
-
-As a default, do a `git rebase main` in case feature branches and `main` differ too much.
-
-Once a PR has an approval, unless stated otherwise, it can be merged by the author.
-A PR may be approved but postponed to be merged eg. because of an ongoing release.
-
-To ensure the correct merge merge strategy, merging left up to the PR author:
-
-- Usually, PR are squash-merged
-  as UI development often results in tiny tweak commits that are not that meaningful on their own.
-- If all commits are meaningful and have a well-written description,
-  they can be rebased-merged.
-
-If you do not have write access to the repository,
-you may leave a note in the PR about the desired merge strategy.
-
-
-## Translations
-
-Translations are done via [Transifex](https://explore.transifex.com/delta-chat/),
-you can log in there with your E-Mail Address or with a Github or Google handle.
-You find two projects there:
-- "Delta Chat App" contains the strings used in the app's UI
-- "Delta Chat Website" contains the offline help from "Settings / Help"
-  as well as the pages used on <https://delta.chat>
-
-Most strings and the whole help are used for all systems
-(Android, iOS, Linux, Windows, macOS)
-and should be formulated accordingly.
-
-If you want to change the english sources,
-do a PR to [`strings.xml`](https://github.com/deltachat/deltachat-android/blob/main/res/values/strings.xml)
-or to [`help.md`](https://github.com/deltachat/deltachat-pages/blob/master/en/help.md).
-Again, please do not mix adding things and refactorings, esp. for `help.md`,
-this would require retranslations and should be considered carefully.
-
-
-## Other Ways To Contribute
-
-For other ways to contribute, refer to the [website](https://delta.chat/contribute).
-
-If you think, something important is missed in this overview,
-please do a PR to this document :)
+Be direct about technical problems and respectful to people. Harassment,
+personal attacks and disclosure of private data are not acceptable.

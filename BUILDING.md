@@ -1,5 +1,21 @@
 # Building and Testing
 
+> **DeltaCat fork notes**
+>
+> - Clone the fork, not upstream:
+>   `git clone --recursive https://github.com/aparouz3/deltachat-android`.
+> - Use the `foss` flavor: `./gradlew assembleFossDebug`. The `gplay` flavor
+>   (Google Services) is not part of this fork.
+> - On the current Windows development machine, the Rust core and NDK are
+>   built with the native recipe in
+>   [`docs/phase2-native-windows.md`](./docs/phase2-native-windows.md).
+> - If `dl.google.com` is unreachable, pass `-PuseStandardRepos=true` on a
+>   machine with normal network access; otherwise `settings.gradle` uses the
+>   configured mirrors.
+> - Every build must keep the APK free of the forbidden libraries listed in
+>   [`README.md`](./README.md#verification). Verify with
+>   `python tools/dex_class_check.py <apk>`.
+
 This document describes how to set up the build environment,
 build and test the app. Before diving into developing, please
 first read [CONTRIBUTING.md](./CONTRIBUTING.md) for general

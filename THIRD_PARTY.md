@@ -10,7 +10,7 @@
 | Module vendored from | `TMessagesProj` |
 | Destination | `tgui/src/main/java/`, `tgui/src/main/res/` |
 | Files copied | 2,230 Java files; 5,266 resource files (33 MB) |
-| Changes made | None at time of copy — files are byte-identical to upstream |
+| Changes made | Byte-identical at copy time; since then only `TGDELTA:`-tagged bridge/guard edits (see `docs/phase2-green.md`) |
 
 ### License of vendored code
 
@@ -52,11 +52,19 @@ permit redistribution. Additionally, the license audit above is incomplete.
 
 ## Dependencies introduced by the vendored tree
 
-The full donor source set references libraries that the project brief forbids
+The full donor source set references libraries that the project forbids
 shipping (GMS, Play Integrity, Firebase, MLKit, Stripe, WebRTC, MP4Parser,
-commonmark). See `docs/phase2-dependencies.md` for the measured list and for the
-plan to remove them. **As of this commit the `:tgui` module does not yet satisfy
-the brief's network/SDK constraints.**
+commonmark). These are declared `compileOnly` in `tgui/build.gradle`, so they
+satisfy javac without contributing classes to the artifact.
+
+The result is verified on each built APK with `tools/dex_class_check.py`:
+**zero** classes from GMS, Firebase, Play, billing, Stripe, MLKit, mp4parser,
+aspectj and recaptcha, and no `libtmessages` shared library. Known allowed
+remainders (not on the forbidden list) are `org.webrtc`, `androidx.media3` and
+`com.google.zxing`; see `docs/phase2-green.md` for the measured counts.
+
+See `docs/phase2-dependencies.md` for the full dependency list and the
+`compileOnly` decisions.
 
 ## Delta Chat Android (fork base)
 
