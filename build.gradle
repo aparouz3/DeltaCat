@@ -23,6 +23,13 @@ repositories {
         mavenCentral()
     }
     maven {
+        // Plain Maven Central mirror. Spotless resolves its formatter engines
+        // (greclipse -> dev.equo.ide:solstice, durian-swt.os) from here; a
+        // negative cache entry on Maven Central used to fail `spotlessCheck`.
+        url 'https://maven.aliyun.com/repository/public'
+        name 'AliyunPublic'
+    }
+    maven {
         url "https://www.jitpack.io"
         name 'JitPack Github wrapper'
     }
@@ -68,7 +75,11 @@ android {
             // for an emulator). Without the property, keep upstream's all-ABI set.
             def abiFilter = project.findProperty("ABI_FILTER")
             if (abiFilter) {
-                abiFilters abiFilter.split(",").collect { it.trim() }.findAll { !it.isEmpty() } as String[]
+                abiFilters abiFilter.split(",").collect {
+                    it.trim()
+                }.findAll {
+                    !it.isEmpty()
+                } as String[]
             } else {
                 abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
             }

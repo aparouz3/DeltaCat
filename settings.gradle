@@ -67,4 +67,3 @@ rootProject.name = 'DeltaCat'
 // the build: the fork follows the restyle-first plan (AGENTS.md §2), re-implementing
 // Telegram's look on Delta Chat's own views. The tgui sources are preserved on
 // branch `pre-s0-tgui-vendor` (tag `pre-s0`).
-
