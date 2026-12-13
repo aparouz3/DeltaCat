@@ -5,8 +5,20 @@ pluginManagement {
         // where dl.google.com is sinkholed. Pass -PuseStandardRepos=true on CI.
         def useStandardRepos = providers.gradleProperty('useStandardRepos').getOrElse('false') == 'true'
         if (useStandardRepos) {
+            // TGDELTA (S0): the plugin *marker* artifacts sometimes fail to
+            // resolve from dl.google.com on CI runners (502/403). Keep the
+            // Google-hosted mirrors in front as a fallback: they serve the same
+            // artifacts, Gradle tries each repository in order.
             google()
             mavenCentral()
+            maven {
+                name = 'AliyunGoogle'
+                url = 'https://maven.aliyun.com/repository/google'
+            }
+            maven {
+                name = 'HuaweiMirror'
+                url = 'https://mirrors.huaweicloud.com/repository/maven'
+            }
         } else {
             // TGDELTA: this machine's network sinkholes dl.google.com (DNS returns
             // 198.18.0.81), so the Google Maven repo is unreachable. These mirrors
@@ -37,6 +49,12 @@ pluginManagement {
             // point the plugin id straight at that module instead.
             if (requested.id.id == 'com.google.gms.google-services') {
                 useModule('com.google.gms:google-services:4.5.0')
+            }
+            // TGDELTA (S0): same class of failure for the Android plugin marker;
+            // go straight to the real module so the build never depends on the
+            // marker POM being reachable.
+            if (requested.id.id == 'com.android.application') {
+                useModule('com.android.tools.build:gradle:9.3.2')
             }
         }
     }
