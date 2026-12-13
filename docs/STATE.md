@@ -1,8 +1,8 @@
 # STATE
 
-Stage: S0 — CI, signing, rebrand (no visual changes)
-Branch: dev/s0-ci
-Last green: f1a91ce4 — https://github.com/aparouz3/DeltaCat/actions/runs/49168719665
+Stage: S1 — design tokens from Telegram source (docs only)
+Branch: dev/s1-tokens
+Last green: 68447a3e — https://github.com/aparouz3/DeltaCat/actions/runs/49173662814
   (install test on the owner's phone passed: profile created, messages both ways)
 EMPTY_STATE: no
 
@@ -33,13 +33,20 @@ EMPTY_STATE: no
 - `scripts/precheck.sh` (XML well-formedness, forbidden branding, secrets,
   `app_name`), `.gitignore` (+`*.jks`, `*.db`), `AGENTS.md`, this file.
 
+- S1: `docs/tg-design-tokens.md` — day/night palette, bubble geometry, chat
+  list and input bar metrics, extracted with file:line references from the
+  Telegram donor at commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`
+  (donor stays outside the repo; nothing imported).
+- S1: CI fix for `Code Format` — Spotless formatter engines (`greclipse` ->
+  `dev.equo.ide:solstice`, `durian-swt.os`) were hit by a negative dependency
+  cache; added a Maven Central mirror (`maven.aliyun.com/repository/public`)
+  and bumped the Gradle cache namespace in that workflow.
+
 ## Next
 
-- Build green with the renamed package (`app.delta.cat`, versionCode 760),
-  then tag `s0-ok` and merge to `main`.
-- Owner: uninstall the old `chat.tgdelta` build (new package installs as a
-  separate app), install the new APK, confirm it opens and a message goes out.
-- Start S1 (design tokens, docs only).
+- S2: apply chat-list tokens to `ConversationListAdapter` row layout with
+  `tg_`-prefixed resources.
+- Then bubbles (S3), toolbar (S4), input bar (S5) per the token doc.
 
 ## Blocked / questions for owner
 
@@ -66,8 +73,9 @@ EMPTY_STATE: no
 ## Known issues
 
 - README body sections still describe "DeltaCat" (cosmetic, polish stage).
-- `Code Format` (spotless) workflow failed on `main` before S0; it only runs on
-  `main`/PRs, so it will be re-checked when this branch is merged.
+- `Code Format` (spotless) failed on `main` twice (run `49177203230` and one
+  rerun); fix landed in S1 (mirror repo + cache namespace bump), to be
+  confirmed by PR CI.
 - APK is debug-signed and 27 MB; install, profile creation and messaging on the
   owner's phone are still unverified.
 - `docs/phase2-*.md` describe the parked vendor approach; historical only.

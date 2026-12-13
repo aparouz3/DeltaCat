@@ -23,6 +23,13 @@ repositories {
         mavenCentral()
     }
     maven {
+        // Plain Maven Central mirror. Spotless resolves its formatter engines
+        // (greclipse -> dev.equo.ide:solstice, durian-swt.os) from here; a
+        // negative cache entry on Maven Central used to fail `spotlessCheck`.
+        url 'https://maven.aliyun.com/repository/public'
+        name 'AliyunPublic'
+    }
+    maven {
         url "https://www.jitpack.io"
         name 'JitPack Github wrapper'
     }

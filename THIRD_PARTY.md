@@ -1,5 +1,15 @@
 # Third-Party Code and Assets
 
+## Design tokens from Telegram source (S1, values only)
+
+| Field | Value |
+|-------|-------|
+| Source repo | https://github.com/DrKLO/Telegram |
+| Upstream commit | `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7` |
+| Used for | numeric design tokens (colors, sizes, radii, paddings) in `docs/tg-design-tokens.md`; no source code copied |
+| License reference | Telegram for Android is GPL v2 or later; only facts/measurements are reused, no copyrighted code |
+| Runtime dependency | none — donor clone stays outside this repository |
+
 ## Vendored Telegram UI (`tgui/`) — PARKED since S0
 
 > **Status (S0):** `tgui/` is **not part of the build anymore**. `settings.gradle`
