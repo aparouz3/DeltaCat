@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="docs/images/deltacat-banner.svg" alt="DeltaCat — Delta Chat underneath. Telegram on top." width="100%" />
+# TGDelta
+
+<sub>Delta Chat core underneath, Telegram-style look on top. Private practice
+fork of [deltachat-android](https://github.com/deltachat/deltachat-android).</sub>
 
 <br />
 
 [![Status](https://img.shields.io/badge/status-pre--alpha-orange?style=for-the-badge)](#status)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#build)
-[![UI](https://img.shields.io/badge/UI-Telegram-2AABEE?style=for-the-badge&logo=telegram&logoColor=white)](#what-deltacat-is)
 [![Core](https://img.shields.io/badge/core-Delta%20Chat-2E7D32?style=for-the-badge)](#architecture)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=for-the-badge)](LICENSE)
 
@@ -26,20 +28,24 @@ No Telegram account, server or network stack is involved.
 </div>
 
 > [!WARNING]
-> **Pre-alpha.** The Telegram UI module compiles, a full APK builds, and the
-> launcher starts on a real device. First-frame startup and the Delta Chat data
-> bridge are still being stabilized. The [status table](#status) lists exactly
-> what has been run — nothing here is aspirational.
+> **Pre-alpha.** Renamed to **TGDelta** (S0). The vendored Telegram UI module is
+> parked and no longer in the build; the app builds from Delta Chat's own screens
+> and is restyled towards Telegram's look step by step (`AGENTS.md`,
+> [`docs/STATE.md`](docs/STATE.md)).
+>
+> **Not for distribution:** builds may contain Apple-style emoji assets whose
+> license does not allow redistribution, and the license audit is incomplete.
+> Treat every APK as private (see [`THIRD_PARTY.md`](THIRD_PARTY.md)).
 
 ## Status
 
 | Area | Result | Evidence |
 |------|--------|----------|
-| `:tgui` — Telegram UI | Compiles: 2,232 Java files, 14,263 classes, 45 MB AAR | [`docs/phase2-green.md`](docs/phase2-green.md) |
-| Full APK | `assembleFossDebug` succeeds, ~75 MB `arm64-v8a` build | `build/outputs/apk/foss/debug/` |
-| Forbidden-library audit | 39,682 classes; **0** GMS / Firebase / Play Integrity / billing / Stripe / MLKit / mp4parser / aspectj / ads classes; no `libtmessages` | `tools/dex_class_check.py` |
-| Device install | Installs and starts on Samsung SM-A546E (Android 16, arm64-v8a) | ADB logs |
-| Startup | **In progress** — `LaunchActivity` is reached; asset/native guards still needed before the first usable screen | [`docs/architecture.md`](docs/architecture.md#known-startup-gaps) |
+| `:tgui` — Telegram UI | **Parked** (S0): not in `settings.gradle`, sources kept on branch `pre-s0-tgui-vendor`, tag `pre-s0` | [`THIRD_PARTY.md`](THIRD_PARTY.md) |
+| Build | CI only: `.github/workflows/build.yml` → `assembleFossDebug`, `arm64-v8a`, fixed CI keystore | Actions run |
+| Signing | Debug APKs signed from repository secrets (`DEBUG_KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) | workflow step |
+| Device install | To be confirmed by the owner after the first S0 run | — |
+
 
 ## What DeltaCat is
 
@@ -145,8 +151,8 @@ The full map, including known startup gaps, is in
 ## Repository layout
 
 ```text
-src/                      Delta Chat Android app + TGDELTA bridge
-tgui/                     Vendored Telegram UI module (org.telegram.*)
+src/                      Delta Chat Android app (TGDELTA: restyled views, tg_ resources)
+tgui/                     Parked vendored Telegram UI module (not in the build)
 jni/deltachat-core-rust/  Delta Chat core submodule (Rust)
 docs/                     Architecture, feature map, phase reports
 tools/                    Class-leak checks and vendor analysis
@@ -168,7 +174,21 @@ git clone --recursive https://github.com/aparouz3/DeltaCat
 git submodule update --init --recursive
 ```
 
-### Standard build
+### CI build (S0)
+
+All builds run on GitHub Actions; the VPS that holds this repo is too small for
+Gradle (see `AGENTS.md` §3). Push to `main` or `dev/**` (or run the workflow
+manually) and download the run's `tgdelta-<sha>-foss-debug` artifact.
+
+The workflow is signed with one fixed CI keystore supplied via repository
+secrets, so each new debug APK installs over the previous one. Required
+secrets: `DEBUG_KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
+`KEY_PASSWORD`.
+
+### Local build
+
+Only on a machine with enough RAM. The Gradle task is `assembleFossDebug`
+(never plain `assembleDebug` — that builds every flavor):
 
 ```bash
 ./scripts/ndk-make.sh

@@ -42,18 +42,11 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'DeltaCat'
+rootProject.name = 'TGDelta'
 
-// TGDELTA: :tgui vendors a forked androidx.recyclerview (39 files) because
-// Telegram's UI calls fork-only overloads. Delta Chat's own UI uses the same
-// package names, so the real artifact must not also be on the classpath --
-// otherwise every class is "defined multiple times" and R8 fails. The
-// exclusion lives in build.gradle (root + :tgui), not here: settings scripts
-// have no `configurations`.
-//
-// Removing the fork is not an option: 1,916 errors (ChatListItemAnimator alone
-// accounts for 302). The fork is patched with the AndroidX 1.2 aliases Delta
-// Chat needs; see tgui/src/main/java/androidx/recyclerview/widget/
-// RecyclerView.java and DefaultItemAnimator.java.
+// TGDELTA (S0): the vendored Telegram UI module (tgui/) is parked, not deleted.
+// Its tree still lives in this repo for reference, but it is no longer part of
+// the build: the fork follows the restyle-first plan (AGENTS.md §2), re-implementing
+// Telegram's look on Delta Chat's own views. The tgui sources are preserved on
+// branch `pre-s0-tgui-vendor` (tag `pre-s0`).
 
-include ':tgui'

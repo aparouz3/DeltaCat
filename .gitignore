@@ -46,4 +46,10 @@ jni/armeabi
 jni/armeabi-v7a
 jni/arm64-v8a
 
+# TGDELTA: signing material and local databases never go to the repo
+*.jks
+*.db
+*.db-journal
+*.hprof
+
 *~
