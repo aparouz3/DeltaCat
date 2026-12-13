@@ -75,7 +75,11 @@ android {
             // for an emulator). Without the property, keep upstream's all-ABI set.
             def abiFilter = project.findProperty("ABI_FILTER")
             if (abiFilter) {
-                abiFilters abiFilter.split(",").collect { it.trim() }.findAll { !it.isEmpty() } as String[]
+                abiFilters abiFilter.split(",").collect {
+                    it.trim()
+                }.findAll {
+                    !it.isEmpty()
+                } as String[]
             } else {
                 abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
             }
