@@ -1,6 +1,9 @@
 plugins {
     id 'com.android.application' version '9.3.2'
-    id 'com.google.gms.google-services' version '4.5.0'
+    // TGDELTA (S0): `apply false` keeps the plugin on the build classpath only;
+    // it is applied by the `gplay` flavor alone. Otherwise every flavor would run
+    // process*GoogleServices and demand a matching client in google-services.json.
+    id 'com.google.gms.google-services' version '4.5.0' apply false
     id 'com.diffplug.spotless' version '8.10.0'
 }
 
