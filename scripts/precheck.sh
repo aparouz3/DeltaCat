@@ -8,7 +8,7 @@
 #   1. every XML resource / manifest is well-formed
 #   2. forbidden branding strings (app must not be called Telegram or Delta Chat)
 #   3. no secrets in tracked files (keystores, tokens, private keys)
-#   4. `app_name` exists in the default strings and is TGDelta
+#   4. `app_name` exists in the default strings and is DeltaCat
 #
 # Exit code 0 = clean.
 
@@ -39,7 +39,7 @@ note "checked $xml_count XML files"
 
 note "== 2. Forbidden branding in the default strings =="
 if grep -nE '<string name="app_name">[^<]*(Telegram|Delta ?Chat)' src/main/res/values/strings.xml; then
-    bad "app_name must be the placeholder TGDelta (AGENTS.md §5)"
+    bad "app_name must be DeltaCat (owner decision, see docs/STATE.md)"
 fi
 
 note "== 3. Secrets in tracked files =="
@@ -57,8 +57,8 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 note "== 4. app_name =="
-if ! grep -q '<string name="app_name">TGDelta</string>' src/main/res/values/strings.xml; then
-    bad 'default strings.xml must contain <string name="app_name">TGDelta</string>'
+if ! grep -q '<string name="app_name">DeltaCat</string>' src/main/res/values/strings.xml; then
+    bad 'default strings.xml must contain <string name="app_name">DeltaCat</string>'
 fi
 
 note "== 5. docs/STATE.md =="

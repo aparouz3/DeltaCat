@@ -4,7 +4,7 @@ name: Build foss debug APK
 # - Builds the Rust core for arm64-v8a once the core submodule changes.
 # - Builds only the `foss` flavor, arm64-v8a, signed with the fixed CI keystore
 #   so new debug APKs install over previous ones.
-# The APK is attached to the run as artifact `tgdelta-<short-sha>-foss-debug`.
+# The APK is attached to the run as artifact `deltacat-<short-sha>-foss-debug`.
 
 on:
   push:
@@ -109,9 +109,9 @@ jobs:
             echo "  KEY_PASSWORD        key password"
             exit 1
           fi
-          echo "$DEBUG_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/tgdelta-debug.keystore"
-          ls -l "$RUNNER_TEMP/tgdelta-debug.keystore"
-          echo "ORG_GRADLE_PROJECT_DC_DEBUG_STORE_FILE=$RUNNER_TEMP/tgdelta-debug.keystore" >> "$GITHUB_ENV"
+          echo "$DEBUG_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/deltacat-debug.keystore"
+          ls -l "$RUNNER_TEMP/deltacat-debug.keystore"
+          echo "ORG_GRADLE_PROJECT_DC_DEBUG_STORE_FILE=$RUNNER_TEMP/deltacat-debug.keystore" >> "$GITHUB_ENV"
           echo "ORG_GRADLE_PROJECT_DC_DEBUG_STORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
           echo "ORG_GRADLE_PROJECT_DC_DEBUG_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
           echo "ORG_GRADLE_PROJECT_DC_DEBUG_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
@@ -148,7 +148,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: tgdelta-${{ steps.sha.outputs.short }}-foss-debug
+          name: deltacat-${{ steps.sha.outputs.short }}-foss-debug
           path: ${{ steps.apk.outputs.path }}
 
       - name: Save Gradle cache

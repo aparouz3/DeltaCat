@@ -46,7 +46,7 @@ android {
     useLibrary 'org.apache.http.legacy'
 
     defaultConfig {
-        versionCode 759
+        versionCode 760
         versionName "2.64.0"
 
         applicationId "com.b44t.messenger"
@@ -162,9 +162,9 @@ android {
     productFlavors {
         foss {
             dimension "none"
-            // TGDELTA (S0): own applicationId so this fork installs next to
+            // DELTACAT (S0): own applicationId so this fork installs next to
             // real Delta Chat (chat.delta). Debug builds append ".beta".
-            applicationId "chat.tgdelta"
+            applicationId "app.delta.cat"
             buildConfigField "boolean", "USE_PLAY_SERVICES", "false"
         }
         gplay {

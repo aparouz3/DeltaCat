@@ -60,7 +60,7 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'TGDelta'
+rootProject.name = 'DeltaCat'
 
 // TGDELTA (S0): the vendored Telegram UI module (tgui/) is parked, not deleted.
 // Its tree still lives in this repo for reference, but it is no longer part of

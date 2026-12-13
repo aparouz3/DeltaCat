@@ -1,6 +1,6 @@
 <div align="center">
 
-# TGDelta
+# DeltaCat
 
 <sub>Delta Chat core underneath, Telegram-style look on top. Private practice
 fork of [deltachat-android](https://github.com/deltachat/deltachat-android).</sub>
@@ -28,7 +28,7 @@ No Telegram account, server or network stack is involved.
 </div>
 
 > [!WARNING]
-> **Pre-alpha.** Renamed to **TGDelta** (S0). The vendored Telegram UI module is
+> **Pre-alpha.** Renamed to **DeltaCat** (S0). The vendored Telegram UI module is
 > parked and no longer in the build; the app builds from Delta Chat's own screens
 > and is restyled towards Telegram's look step by step (`AGENTS.md`,
 > [`docs/STATE.md`](docs/STATE.md)).
@@ -178,7 +178,7 @@ git submodule update --init --recursive
 
 All builds run on GitHub Actions; the VPS that holds this repo is too small for
 Gradle (see `AGENTS.md` §3). Push to `main` or `dev/**` (or run the workflow
-manually) and download the run's `tgdelta-<sha>-foss-debug` artifact.
+manually) and download the run's `deltacat-<sha>-foss-debug` artifact.
 
 The workflow is signed with one fixed CI keystore supplied via repository
 secrets, so each new debug APK installs over the previous one. Required
