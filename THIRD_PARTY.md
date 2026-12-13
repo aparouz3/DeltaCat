@@ -1,5 +1,14 @@
 # Third-Party Code and Assets
 
+## Vendored Telegram UI (`tgui/`) — PARKED since S0
+
+> **Status (S0):** `tgui/` is **not part of the build anymore**. `settings.gradle`
+> no longer includes the module and the app no longer links it (AGENTS.md §2,
+> restyle-first). The tree stays in the repository only as a reference donor;
+> a full copy lives on branch `pre-s0-tgui-vendor` (tag `pre-s0`).
+> The numbers below describe that parked tree. The CI workflow asserts that no
+> `org.telegram.*` class ends up in the APK.
+
 ## Vendored Telegram UI (`tgui/`)
 
 | Field | Value |

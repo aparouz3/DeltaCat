@@ -1,6 +1,9 @@
 plugins {
     id 'com.android.application' version '9.3.2'
-    id 'com.google.gms.google-services' version '4.5.0'
+    // TGDELTA (S0): `apply false` keeps the plugin on the build classpath only;
+    // it is applied by the `gplay` flavor alone. Otherwise every flavor would run
+    // process*GoogleServices and demand a matching client in google-services.json.
+    id 'com.google.gms.google-services' version '4.5.0' apply false
     id 'com.diffplug.spotless' version '8.10.0'
 }
 
@@ -25,14 +28,8 @@ repositories {
     }
 }
 
-// TGDELTA: :tgui vendors a forked androidx.recyclerview (Telegram's UI calls
-// fork-only overloads). Delta Chat's UI uses the same package names, so the
-// real artifact (pulled transitively by appcompat/material) must be excluded
-// everywhere, or R8 fails with "defined multiple times". The fork is patched
-// with the AndroidX 1.2 aliases Delta Chat needs (getBindingAdapterPosition).
-configurations.configureEach {
-    exclude group: 'androidx.recyclerview', module: 'recyclerview'
-}
+// TGDELTA (S0): :tgui is parked (see settings.gradle); Delta Chat's UI uses
+// the stock androidx.recyclerview again.
 
 android {
     namespace "org.thoughtcrime.securesms"
@@ -49,7 +46,7 @@ android {
     useLibrary 'org.apache.http.legacy'
 
     defaultConfig {
-        versionCode 759
+        versionCode 760
         versionName "2.64.0"
 
         applicationId "com.b44t.messenger"
@@ -66,7 +63,15 @@ android {
         buildConfigField "boolean", "DEV_BUILD", "false"
 
         ndk {
-            abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+            // TGDELTA (S0): restrict to a single ABI with -PABI_FILTER=arm64-v8a
+            // (CI does this; local dev builds can pass any filter, e.g. x86_64
+            // for an emulator). Without the property, keep upstream's all-ABI set.
+            def abiFilter = project.findProperty("ABI_FILTER")
+            if (abiFilter) {
+                abiFilters abiFilter.split(",").collect { it.trim() }.findAll { !it.isEmpty() } as String[]
+            } else {
+                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+            }
         }
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -103,8 +108,20 @@ android {
     signingConfigs {
         debug {
             // add `DC_DEBUG_STORE_FILE=/path/to/debug.keystore` to `~/.gradle/gradle.properties`
+            // TGDELTA (S0): CI supplies a fixed keystore so debug APKs install
+            // over previous ones. Password/key are only read from Gradle
+            // properties (env ORG_GRADLE_PROJECT_DC_DEBUG_* in CI), never committed.
             if(project.hasProperty("DC_DEBUG_STORE_FILE")) {
                 storeFile file(DC_DEBUG_STORE_FILE)
+                if(project.hasProperty("DC_DEBUG_STORE_PASSWORD")) {
+                    storePassword DC_DEBUG_STORE_PASSWORD
+                }
+                if(project.hasProperty("DC_DEBUG_KEY_ALIAS")) {
+                    keyAlias DC_DEBUG_KEY_ALIAS
+                }
+                if(project.hasProperty("DC_DEBUG_KEY_PASSWORD")) {
+                    keyPassword DC_DEBUG_KEY_PASSWORD
+                }
             }
         }
         release {
@@ -145,6 +162,9 @@ android {
     productFlavors {
         foss {
             dimension "none"
+            // DELTACAT (S0): own applicationId so this fork installs next to
+            // real Delta Chat (chat.delta). Debug builds append ".beta".
+            applicationId "app.delta.cat"
             buildConfigField "boolean", "USE_PLAY_SERVICES", "false"
         }
         gplay {
@@ -211,9 +231,8 @@ spotless {
 }
 
 dependencies {
-    // TGDELTA: the vendored Telegram UI library. Not used by any screen yet --
-    // linking it now proves it can live in the app build.
-    implementation project(':tgui')
+    // TGDELTA (S0): the vendored :tgui module is parked and not linked
+    // (preserved on branch pre-s0-tgui-vendor). See settings.gradle.
 
     def media3_version = "1.8.0" // up. requires minSdkVersion>=23
     def lifecycle_version = "2.9.4" // up. requires minSdkVersion>=23

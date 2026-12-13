@@ -1,13 +1,11 @@
-name: Build tgui library
+name: Build tgui library (parked)
+
+# The vendored Telegram UI module (:tgui) is parked since S0 (AGENTS.md §2
+# restyle-first). Its sources are preserved on branch `pre-s0-tgui-vendor`;
+# this workflow therefore only runs on request and would need that branch to
+# resolve `:tgui` (it is no longer included in settings.gradle).
 
 on:
-  push:
-    branches: [main, feat/**]
-  pull_request:
-    branches: ["**"]
-    paths:
-      - 'tgui/**'
-      - '.github/workflows/build-tgui.yml'
   workflow_dispatch:
 
 concurrency:
