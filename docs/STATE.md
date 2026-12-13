@@ -2,7 +2,8 @@
 
 Stage: S0 — CI, signing, rebrand (no visual changes)
 Branch: dev/s0-ci
-Last green: none yet (first run of `build.yml` pending)
+Last green: f1a91ce4 — https://github.com/aparouz3/DeltaCat/actions/runs/49168719665
+  (artifact `tgdelta-f1a91ce4-foss-debug`, 27,136,264 B; signing keystore applied)
 EMPTY_STATE: no
 
 ## Done
@@ -32,24 +33,31 @@ EMPTY_STATE: no
 
 ## Next
 
-- Owner: add the four signing secrets (see below), then push `dev/s0-ci`.
-- Verify first `Build foss debug APK` run is green; download the artifact and
-  install on the phone beside Delta Chat: create a profile, send and receive a
-  message.
-- If green: tag `s0-ok`, merge to `main`, start S1 (design tokens, docs only).
+- Owner: download the artifact from the green run and install it beside Delta
+  Chat; create a profile, send and receive a message, report back.
+- If the phone check passes: tag `s0-ok`, merge to `main`, start S1 (design
+  tokens, docs only).
 
 ## Blocked / questions for owner
 
-- Are the four secrets set? `DEBUG_KEYSTORE_B64`, `KEYSTORE_PASSWORD`,
-  `KEY_ALIAS`, `KEY_PASSWORD` (currently empty — the workflow fails loudly
-  until they exist).
 - Confirm the phone is arm64-v8a (build assumes so).
+- Confirm the phone accepts the APK from the green run (install over old build
+  not yet exercised: this is the first signed artifact).
 
 ## Decisions
 
 - Park `:tgui` instead of deleting it (AGENTS.md §2 is restyle-first); keep the
   tree in-repo for reference and on `pre-s0-tgui-vendor` for a real build.
 - One flavor, one ABI in CI: `foss` + `arm64-v8a`.
+- CI keystore is a project-owned PKCS12 (`tgdelta`, RSA 2048), generated once
+  and stored only in the four repo secrets; APKs upgrade in place as long as
+  the secrets are not rotated.
+- `google-services` plugin stays applied project-wide (upstream behaviour), so
+  `google-services.json` carries `chat.tgdelta` / `chat.tgdelta.beta` clients;
+  no secrets there, only the public API key.
+- Plugin resolution on CI maps `com.android.application` straight to
+  `com.android.tools.build:gradle` and keeps Aliyun/Huawei Google mirrors as
+  fallbacks: dl.google.com intermittently 502s on plugin marker POMs.
 - Do not touch `values-*/strings.xml` translations; they still carry the old
   "DeltaCat" naming from an earlier rebrand commit.
 
@@ -58,4 +66,6 @@ EMPTY_STATE: no
 - README body sections still describe "DeltaCat" (cosmetic, polish stage).
 - `Code Format` (spotless) workflow failed on `main` before S0; it only runs on
   `main`/PRs, so it will be re-checked when this branch is merged.
+- APK is debug-signed and 27 MB; install, profile creation and messaging on the
+  owner's phone are still unverified.
 - `docs/phase2-*.md` describe the parked vendor approach; historical only.
