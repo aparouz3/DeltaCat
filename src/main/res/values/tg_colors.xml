@@ -16,4 +16,8 @@
     <color name="tg_chat_time_out">#FFC7E6FF</color>
     <color name="tg_chat_link_in">#FF127ACA</color>
     <color name="tg_chat_link_out">#FFFFFFFF</color>
+    <color name="tg_actionbar_bg">#FFFFFFFF</color>
+    <color name="tg_actionbar_title">#FF333333</color>
+    <color name="tg_actionbar_icon">#FF404E56</color>
+    <color name="tg_actionbar_subtitle">#FF79817E</color>
 </resources>

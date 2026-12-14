@@ -12,7 +12,7 @@
     <item
         android:title="@string/global_menu_edit_desktop"
         android:id="@+id/edit_name"
-        android:icon="@drawable/ic_create_white_24dp"
+        android:icon="@drawable/tg_ic_create_white_24dp"
         app:showAsAction="always" />
 
     <item

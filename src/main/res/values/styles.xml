@@ -24,56 +24,57 @@
     <style
         name="TextSecure.DarkActionBar"
         parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/gray95</item>
-        <item name="elevation">4dp</item>
+        <item name="background">@color/tg_actionbar_bg</item>
+        <item name="elevation">0dp</item>
         <item name="popupTheme">@style/ThemeOverlay.AppCompat.Dark</item>
         <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
         <item name="subtitleTextStyle">@style/TextSecure.SubtitleTextStyle</item>
-        <item name="android:textColorSecondary">@color/white</item>
+        <item name="android:textColorPrimary">@color/tg_actionbar_icon</item>
+        <item name="android:textColorSecondary">@color/tg_actionbar_icon</item>
     </style>
 
     <style
         name="TextSecure.LightActionBar"
         parent="@style/Widget.AppCompat.ActionBar">
-        <item name="background">@color/delta_primary</item>
-        <item name="elevation">4dp</item>
+        <item name="background">@color/tg_actionbar_bg</item>
+        <item name="elevation">0dp</item>
         <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
         <item name="titleTextStyle">@style/TextSecure.TitleTextStyle</item>
         <item name="subtitleTextStyle">@style/TextSecure.SubtitleTextStyle</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
+        <item name="android:textColorPrimary">@color/tg_actionbar_icon</item>
+        <item name="android:textColorSecondary">@color/tg_actionbar_icon</item>
     </style>
 
     <style
         name="TextSecure.DarkActionBar.TabBar"
         parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="background">@color/gray95</item>
-        <item name="android:background">@color/gray95</item>
-        <item name="elevation">4dp</item>
+        <item name="background">@color/tg_actionbar_bg</item>
+        <item name="android:background">@color/tg_actionbar_bg</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style
         name="TextSecure.LightActionBar.TabBar"
         parent="@style/Widget.AppCompat.ActionBar.TabBar">
-        <item name="android:background">@color/delta_primary</item>
-        <item name="background">@color/delta_primary</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">#BFffffff</item>
-        <item name="elevation">4dp</item>
+        <item name="android:background">@color/tg_actionbar_bg</item>
+        <item name="background">@color/tg_actionbar_bg</item>
+        <item name="android:textColorPrimary">@color/tg_actionbar_icon</item>
+        <item name="android:textColorSecondary">@color/tg_actionbar_subtitle</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style
         name="TextSecure.TitleTextStyle"
         parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textColorHint">#BFffffff</item>
+        <item name="android:textColor">@color/tg_actionbar_title</item>
+        <item name="android:textColorHint">@color/tg_actionbar_subtitle</item>
         <item name="android:textSize">20dp</item>
     </style>
 
     <style
         name="TextSecure.SubtitleTextStyle"
         parent="TextAppearance.AppCompat.Widget.ActionBar.Subtitle">
-        <item name="android:textColor">#BFffffff</item>
+        <item name="android:textColor">@color/tg_actionbar_subtitle</item>
     </style>
 
 
