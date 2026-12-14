@@ -47,8 +47,9 @@ be read as constants — see §6.
 | list divider | `divider` | `#FFE6E6E6` | `#FF000000` |
 | selected row | `windowBackgroundWhiteBlueText2` **(derived, accent)** | accent blue | accent blue |
 
+Reference lines: `day.attheme:213/201/60/66`, `night.attheme:361/1/2/115`.
 Toolbar height/spacing is layout-level in `ActionBar/ActionBar.java` and was
-not reduced to constants in this pass (TBD in S3 when the toolbar is replaced).
+not reduced to constants in this pass (TBD when the toolbar is replaced).
 
 ## 3. Chat list (dialog rows)
 

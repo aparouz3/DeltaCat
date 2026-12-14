@@ -19,14 +19,14 @@
     <item
         android:title="@string/back"
         android:id="@+id/menu_search_up"
-        android:icon="@drawable/ic_search_up"
+        android:icon="@drawable/tg_ic_search_up"
         android:visible="false"
         app:showAsAction="always" />
 
     <item
         android:title="@string/next"
         android:id="@+id/menu_search_down"
-        android:icon="@drawable/ic_search_down"
+        android:icon="@drawable/tg_ic_search_down"
         android:visible="false"
         app:showAsAction="always" />
 

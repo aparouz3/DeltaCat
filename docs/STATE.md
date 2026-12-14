@@ -1,8 +1,8 @@
 # STATE
 
-Stage: S3 — message bubbles restyled
-Branch: dev/s3-bubbles
-Last green: f9da182 — https://github.com/aparouz3/DeltaCat/actions/runs/49185246303
+Stage: S4 — action bar restyled
+Branch: dev/s4-actionbar
+Last green: 88ae91f — https://github.com/aparouz3/DeltaCat/actions/runs/49266346175
   (install test on the owner's phone passed: profile created, messages both ways)
 EMPTY_STATE: no
 
@@ -42,6 +42,12 @@ EMPTY_STATE: no
   cache; added a Maven Central mirror (`maven.aliyun.com/repository/public`)
   and bumped the Gradle cache namespace in that workflow.
 
+- S4: action bar restyled — bar `#FFFFFF`/`#232326` with no elevation, title
+  `#333333`/`#FFF`, subtitle `#79817E`/`#73F2F2F2`, icons `#404E56`/`#FFF`
+  (`tg_actionbar_*`). Action-bar icons were white PNG/vector assets; tinted
+  `tg_` copies (day `#404E56`, night white in `drawable-night-*dpi`) replace
+  them in menus and in the `menu_*_icon` theme attrs. Status-bar icon
+  appearance now follows the theme instead of being forced light.
 - S3: bubbles restyled (radius 12→17dp; in/out bubble, primary text, footer time/tick and link colours wired to `tg_` tokens through the existing `conversation_item_*` theme attrs — the attrs still exist, only their values changed). Tail corner stays 0dp on the tail side; a real 6dp tail shape is deferred.
 - S2: chat list row restyled with `tg_`-prefixed resources
   (`values/tg_colors.xml`, `values-night/tg_colors.xml`, `values/tg_dimens.xml`):
@@ -53,9 +59,10 @@ EMPTY_STATE: no
 
 ## Next
 
-- S4: top bar / action bar defaults (`actionBarDefault` #FFFFFF/#232326,
-  title/subtitle typography, divider).
-- Then input bar (S5: height 44dp, paddings, icon tint).
+- S5: input bar (height 44dp, paddings, icon tint).
+- Out of scope so far: accent colour (`delta_primary`) still drives
+  `colorPrimary`, FAB, checkboxes; a later stage can re-point it to the
+  Telegram accent without touching layouts.
 - Deferred: real Telegram tail (6dp) needs a new bubble drawable with a path
   triangle; grouped-side 0dp corner is already the tail side here.
 

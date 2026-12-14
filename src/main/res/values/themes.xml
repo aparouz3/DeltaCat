@@ -120,18 +120,18 @@
         <item name="dialog_alert_icon">@drawable/ic_warning_light</item>
         <item name="dialog_background_color">@color/background_material_light</item>
 
-        <item name="menu_new_conversation_icon">@drawable/ic_add_white_24dp</item>
-        <item name="menu_search_icon">@drawable/ic_search_white_24dp</item>
-        <item name="menu_popup_expand">@drawable/ic_launch_white_24dp</item>
-        <item name="menu_unlock_icon">@drawable/ic_unlocked_white_24dp</item>
-        <item name="menu_lock_icon">@drawable/ic_lock_white_24dp</item>
-        <item name="menu_lock_icon_small">@drawable/ic_lock_white_18dp</item>
-        <item name="menu_trash_icon">@drawable/ic_delete_white_24dp</item>
-        <item name="menu_accept_icon">@drawable/ic_check_white_24dp</item>
-        <item name="menu_copy_icon">@drawable/ic_content_copy_white_24dp</item>
-        <item name="menu_info_icon">@drawable/ic_info_outline_white_24dp</item>
-        <item name="menu_forward_icon">@drawable/ic_forward_white_24dp</item>
-        <item name="menu_reply_icon">@drawable/ic_reply_white_24dp</item>
+        <item name="menu_new_conversation_icon">@drawable/tg_ic_add_white_24dp</item>
+        <item name="menu_search_icon">@drawable/tg_ic_search_white_24dp</item>
+        <item name="menu_popup_expand">@drawable/tg_ic_launch_white_24dp</item>
+        <item name="menu_unlock_icon">@drawable/tg_ic_unlocked_white_24dp</item>
+        <item name="menu_lock_icon">@drawable/tg_ic_lock_white_24dp</item>
+        <item name="menu_lock_icon_small">@drawable/tg_ic_lock_white_18dp</item>
+        <item name="menu_trash_icon">@drawable/tg_ic_delete_white_24dp</item>
+        <item name="menu_accept_icon">@drawable/tg_ic_check_white_24dp</item>
+        <item name="menu_copy_icon">@drawable/tg_ic_content_copy_white_24dp</item>
+        <item name="menu_info_icon">@drawable/tg_ic_info_outline_white_24dp</item>
+        <item name="menu_forward_icon">@drawable/tg_ic_forward_white_24dp</item>
+        <item name="menu_reply_icon">@drawable/tg_ic_reply_white_24dp</item>
 
         <item name="pref_icon_tint">@color/delta_primary</item>
         <item name="menu_icon_tint">@color/black</item>
@@ -231,17 +231,17 @@
         <item name="quick_mic_icon">@drawable/ic_mic_white_24dp</item>
         <item name="recording_lock_background">@drawable/recording_lock_background_dark</item>
 
-        <item name="menu_new_conversation_icon">@drawable/ic_add_white_24dp</item>
-        <item name="menu_search_icon">@drawable/ic_search_white_24dp</item>
-        <item name="menu_popup_expand">@drawable/ic_launch_white_24dp</item>
-        <item name="menu_unlock_icon">@drawable/ic_unlocked_white_24dp</item>
-        <item name="menu_lock_icon_small">@drawable/ic_lock_white_18dp</item>
-        <item name="menu_trash_icon">@drawable/ic_delete_white_24dp</item>
-        <item name="menu_accept_icon">@drawable/ic_check_white_24dp</item>
-        <item name="menu_copy_icon">@drawable/ic_content_copy_white_24dp</item>
-        <item name="menu_info_icon">@drawable/ic_info_outline_white_24dp</item>
-        <item name="menu_forward_icon">@drawable/ic_forward_white_24dp</item>
-        <item name="menu_reply_icon">@drawable/ic_reply_white_24dp</item>
+        <item name="menu_new_conversation_icon">@drawable/tg_ic_add_white_24dp</item>
+        <item name="menu_search_icon">@drawable/tg_ic_search_white_24dp</item>
+        <item name="menu_popup_expand">@drawable/tg_ic_launch_white_24dp</item>
+        <item name="menu_unlock_icon">@drawable/tg_ic_unlocked_white_24dp</item>
+        <item name="menu_lock_icon_small">@drawable/tg_ic_lock_white_18dp</item>
+        <item name="menu_trash_icon">@drawable/tg_ic_delete_white_24dp</item>
+        <item name="menu_accept_icon">@drawable/tg_ic_check_white_24dp</item>
+        <item name="menu_copy_icon">@drawable/tg_ic_content_copy_white_24dp</item>
+        <item name="menu_info_icon">@drawable/tg_ic_info_outline_white_24dp</item>
+        <item name="menu_forward_icon">@drawable/tg_ic_forward_white_24dp</item>
+        <item name="menu_reply_icon">@drawable/tg_ic_reply_white_24dp</item>
 
         <item name="pref_icon_tint">@color/core_white</item>
         <item name="menu_icon_tint">@color/white</item>

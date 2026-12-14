@@ -39,9 +39,9 @@ public abstract class BaseActionBarActivity extends AppCompatActivity {
       // bar background
       EdgeToEdge.enable(this);
 
-      // force white text in status bar so it visible over background color
+      // status bar icons: dark on the light action bar, light in dark theme
       WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-          .setAppearanceLightStatusBars(false);
+          .setAppearanceLightStatusBars(!DynamicTheme.isDarkTheme(this));
     }
   }
 
