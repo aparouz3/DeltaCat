@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TGDELTA: sizes from docs/tg-design-tokens.md §3 (Telegram 4a0740dc). -->
+<resources>
+    <dimen name="tg_chat_list_avatar_size">52dp</dimen>
+    <dimen name="tg_chat_list_name_size">17sp</dimen>
+    <dimen name="tg_chat_list_preview_size">16sp</dimen>
+    <dimen name="tg_chat_list_date_size">12sp</dimen>
+    <dimen name="tg_chat_list_badge_size">24dp</dimen>
+</resources>

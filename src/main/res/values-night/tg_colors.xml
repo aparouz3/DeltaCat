@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TGDELTA: chat list palette (night), docs/tg-design-tokens.md §3. -->
+<resources>
+    <color name="tg_chat_list_name">#FFF1F1F1</color>
+    <color name="tg_chat_list_preview">#FF828282</color>
+    <color name="tg_chat_list_date">#FF7D7F81</color>
+    <color name="tg_chat_list_divider">#FF000000</color>
+    <color name="tg_unread_badge">#FF399EF3</color>
+    <color name="tg_unread_badge_muted">#FF454545</color>
+    <color name="tg_unread_badge_text">#FFFFFFFF</color>
+</resources>

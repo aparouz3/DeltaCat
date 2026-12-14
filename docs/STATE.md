@@ -1,8 +1,8 @@
 # STATE
 
-Stage: S1 — design tokens from Telegram source (docs only)
-Branch: dev/s1-tokens
-Last green: 68447a3e — https://github.com/aparouz3/DeltaCat/actions/runs/49173662814
+Stage: S2 — chat list restyle (tokens applied)
+Branch: dev/s2-list
+Last green: da2d9632 — https://github.com/aparouz3/DeltaCat/actions/runs/49181104162
   (install test on the owner's phone passed: profile created, messages both ways)
 EMPTY_STATE: no
 
@@ -42,11 +42,19 @@ EMPTY_STATE: no
   cache; added a Maven Central mirror (`maven.aliyun.com/repository/public`)
   and bumped the Gradle cache namespace in that workflow.
 
+- S2: chat list row restyled with `tg_`-prefixed resources
+  (`values/tg_colors.xml`, `values-night/tg_colors.xml`, `values/tg_dimens.xml`):
+  avatar 48→52dp, name 16→17sp in `#1A1D21`/`#F1F1F1`, preview 14→16sp in
+  `#75787A`/`#828282`, time/date 12sp in `#939599`/`#7D7F81`, 1dp divider
+  `#E6E6E6`/`#000000`, unread badge recolored `#24AEF7`/`#399EF3` (muted
+  `#BEC3C7`/`#454545`) via `colors.xml` aliases. Themes/attrs untouched, so
+  upstream merges stay small.
+
 ## Next
 
-- S2: apply chat-list tokens to `ConversationListAdapter` row layout with
-  `tg_`-prefixed resources.
-- Then bubbles (S3), toolbar (S4), input bar (S5) per the token doc.
+- S3: message bubbles (radius 17dp, grouped 0dp, tail 6dp, day/night bubble +
+  text + time + tick colors from the token doc) on `MessageView`.
+- Then toolbar (S4), input bar (S5).
 
 ## Blocked / questions for owner
 
