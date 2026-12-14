@@ -1,8 +1,8 @@
 # STATE
 
-Stage: S4 — action bar restyled
-Branch: dev/s4-actionbar
-Last green: 88ae91f — https://github.com/aparouz3/DeltaCat/actions/runs/49266346175
+Stage: S5 — input bar restyled
+Branch: dev/s5-inputbar
+Last green: cc43ef7 — https://github.com/aparouz3/DeltaCat/actions/runs/49270897286
   (install test on the owner's phone passed: profile created, messages both ways)
 EMPTY_STATE: no
 
@@ -42,6 +42,8 @@ EMPTY_STATE: no
   cache; added a Maven Central mirror (`maven.aliyun.com/repository/public`)
   and bumped the Gradle cache namespace in that workflow.
 
+- S5: input bar at Telegram's 44dp row — panel padding 6→2dp vertical
+  (2+40+2 = the 44dp `DEFAULT_HEIGHT`); quote/reply stripe 2.5→3dp.
 - S4: action bar restyled — bar `#FFFFFF`/`#232326` with no elevation, title
   `#333333`/`#FFF`, subtitle `#79817E`/`#73F2F2F2`, icons `#404E56`/`#FFF`
   (`tg_actionbar_*`). Action-bar icons were white PNG/vector assets; tinted
@@ -59,7 +61,6 @@ EMPTY_STATE: no
 
 ## Next
 
-- S5: input bar (height 44dp, paddings, icon tint).
 - Out of scope so far: accent colour (`delta_primary`) still drives
   `colorPrimary`, FAB, checkboxes; a later stage can re-point it to the
   Telegram accent without touching layouts.
