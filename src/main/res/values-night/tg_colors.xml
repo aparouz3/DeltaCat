@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TGDELTA: Telegram-for-Android chat list palette (night).
-     Values from docs/tg-design-tokens.md §3 (Telegram 4a0740dc). -->
+<!-- TGDELTA: chat list palette (night), docs/tg-design-tokens.md §3. -->
 <resources>
     <color name="tg_chat_list_name">#FFF1F1F1</color>
     <color name="tg_chat_list_preview">#FF828282</color>
