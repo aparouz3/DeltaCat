@@ -182,6 +182,14 @@ DeltaCat does not need to reproduce accent-blending math in S1/S2; use the fixed
 day/night constants above with the default accent and revisit only if the owner
 wants accent switching.
 
+Accent itself: `chat_messagePanelSend` `#FF229AF0` (`day.attheme:96`,
+`night.attheme:158` — identical in both), voice-record background
+`chat_messagePanelVoiceBackground` `#FF3799E7` day / `#FF448BCC` night
+(`day.attheme:56`, `night.attheme:95`).  DeltaCat maps it to `tg_accent` and
+re-points `delta_accent`, `delta_accent_darker`, `delta_primary_lite` and the
+send-button drawables at it; `delta_primary` (dark chrome: notification LED,
+action-mode bar) deliberately stays.
+
 ## 7. How these map onto Delta Chat views
 
 | Telegram token group | Delta Chat target (this fork) |

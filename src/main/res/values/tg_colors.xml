@@ -20,4 +20,6 @@
     <color name="tg_actionbar_title">#FF333333</color>
     <color name="tg_actionbar_icon">#FF404E56</color>
     <color name="tg_actionbar_subtitle">#FF79817E</color>
+  <!-- TGDELTA: interactive accent, day.attheme:96 chat_messagePanelSend #229AF0. -->
+  <color name="tg_accent">#FF229AF0</color>
 </resources>
