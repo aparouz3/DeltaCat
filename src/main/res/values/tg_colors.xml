@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TGDELTA: Telegram-for-Android chat list palette (day).
+     Values from docs/tg-design-tokens.md §3 (Telegram 4a0740dc). -->
+<resources>
+    <color name="tg_chat_list_name">#FF1A1D21</color>
+    <color name="tg_chat_list_preview">#FF75787A</color>
+    <color name="tg_chat_list_date">#FF939599</color>
+    <color name="tg_chat_list_divider">#FFE6E6E6</color>
+    <color name="tg_unread_badge">#FF24AEF7</color>
+    <color name="tg_unread_badge_muted">#FFBEC3C7</color>
+    <color name="tg_unread_badge_text">#FFFFFFFF</color>
+</resources>
