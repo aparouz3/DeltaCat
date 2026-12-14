@@ -8,8 +8,8 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:clickable="true"
-    android:paddingTop="6dp"
-    android:paddingBottom="6dp"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp"
     android:clipChildren="false"
     android:clipToPadding="false"
     android:background="?attr/input_panel_bg_color">
@@ -90,8 +90,8 @@
                     android:src="?quick_camera_icon"
                     android:paddingLeft="11dp"
                     android:paddingRight="11dp"
-                    android:paddingTop="6dp"
-                    android:paddingBottom="6dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
                     android:background="@drawable/touch_highlight_background"
                     android:contentDescription="@string/camera" />
 
@@ -143,9 +143,9 @@
             android:id="@+id/send_button"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:paddingTop="6dp"
+            android:paddingTop="2dp"
             android:paddingRight="6dp"
-            android:paddingBottom="6dp"
+            android:paddingBottom="2dp"
             android:paddingLeft="11dp"
             android:scaleType="fitCenter"
             android:contentDescription="@string/menu_send"
