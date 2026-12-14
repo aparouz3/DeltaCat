@@ -8,4 +8,12 @@
     <color name="tg_unread_badge">#FF24AEF7</color>
     <color name="tg_unread_badge_muted">#FFBEC3C7</color>
     <color name="tg_unread_badge_text">#FFFFFFFF</color>
+    <color name="tg_bubble_in">#FFF0F0F0</color>
+    <color name="tg_bubble_out">#FF2D7ED5</color>
+    <color name="tg_chat_text_in">#FF000000</color>
+    <color name="tg_chat_text_out">#FFFFFFFF</color>
+    <color name="tg_chat_time_in">#FF939599</color>
+    <color name="tg_chat_time_out">#FFC7E6FF</color>
+    <color name="tg_chat_link_in">#FF127ACA</color>
+    <color name="tg_chat_link_out">#FFFFFFFF</color>
 </resources>
