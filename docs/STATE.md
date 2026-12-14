@@ -1,8 +1,8 @@
 # STATE
 
-Stage: S5 — input bar restyled
-Branch: dev/s5-inputbar
-Last green: cc43ef7 — https://github.com/aparouz3/DeltaCat/actions/runs/49270897286
+Stage: S6 — accent retinted
+Branch: dev/s6-accent
+Last green: 5c5cad3 — https://github.com/aparouz3/DeltaCat/actions/runs/49284568804
   (install test on the owner's phone passed: profile created, messages both ways)
 EMPTY_STATE: no
 
@@ -42,6 +42,11 @@ EMPTY_STATE: no
   cache; added a Maven Central mirror (`maven.aliyun.com/repository/public`)
   and bumped the Gradle cache namespace in that workflow.
 
+- S6: accent `#FF229AF0` (`chat_messagePanelSend`) — `delta_accent`,
+  `delta_accent_darker`, `delta_primary_lite` and the send-button circles are
+  aliased to `tg_accent`/`tg_chat_link_*`, so switches, ripples, FAB, progress
+  and "show full message" links follow. `delta_primary` (notifications,
+  action-mode bar) left alone.
 - S5: input bar at Telegram's 44dp row — panel padding 6→2dp vertical
   (2+40+2 = the 44dp `DEFAULT_HEIGHT`); quote/reply stripe 2.5→3dp.
 - S4: action bar restyled — bar `#FFFFFF`/`#232326` with no elevation, title

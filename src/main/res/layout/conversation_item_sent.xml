@@ -208,7 +208,7 @@
                 android:minHeight="1dp"
                 android:minWidth="0dp"
                 android:background="@drawable/touch_highlight_background_strong"
-                android:textColor="@color/delta_accent_darker"
+                android:textColor="@color/tg_chat_link_out"
                 android:text="@string/show_full_message"
                 android:textAllCaps="false" />
 
