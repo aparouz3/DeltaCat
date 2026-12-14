@@ -1,8 +1,8 @@
 # STATE
 
-Stage: S2 — chat list restyle (tokens applied)
-Branch: dev/s2-list
-Last green: da2d9632 — https://github.com/aparouz3/DeltaCat/actions/runs/49181104162
+Stage: S3 — message bubbles restyled
+Branch: dev/s3-bubbles
+Last green: f9da182 — https://github.com/aparouz3/DeltaCat/actions/runs/49185246303
   (install test on the owner's phone passed: profile created, messages both ways)
 EMPTY_STATE: no
 
@@ -42,6 +42,7 @@ EMPTY_STATE: no
   cache; added a Maven Central mirror (`maven.aliyun.com/repository/public`)
   and bumped the Gradle cache namespace in that workflow.
 
+- S3: bubbles restyled (radius 12→17dp; in/out bubble, primary text, footer time/tick and link colours wired to `tg_` tokens through the existing `conversation_item_*` theme attrs — the attrs still exist, only their values changed). Tail corner stays 0dp on the tail side; a real 6dp tail shape is deferred.
 - S2: chat list row restyled with `tg_`-prefixed resources
   (`values/tg_colors.xml`, `values-night/tg_colors.xml`, `values/tg_dimens.xml`):
   avatar 48→52dp, name 16→17sp in `#1A1D21`/`#F1F1F1`, preview 14→16sp in
@@ -52,9 +53,11 @@ EMPTY_STATE: no
 
 ## Next
 
-- S3: message bubbles (radius 17dp, grouped 0dp, tail 6dp, day/night bubble +
-  text + time + tick colors from the token doc) on `MessageView`.
-- Then toolbar (S4), input bar (S5).
+- S4: top bar / action bar defaults (`actionBarDefault` #FFFFFF/#232326,
+  title/subtitle typography, divider).
+- Then input bar (S5: height 44dp, paddings, icon tint).
+- Deferred: real Telegram tail (6dp) needs a new bubble drawable with a path
+  triangle; grouped-side 0dp corner is already the tail side here.
 
 ## Blocked / questions for owner
 
